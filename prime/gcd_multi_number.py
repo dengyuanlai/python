@@ -88,23 +88,31 @@ def gcd(numbers):
         return 0
         
     all_factors = {}
-    for dict in factor_dict_list:
-        for key in dict:
+    for factor_dict in factor_dict_list:
+        for key in factor_dict:
             all_factors[key] = 0
     
     least_common_factors = {}
     for factor in all_factors:
         is_common = True
         min_factor_value = None
-        for dict in factor_dict_list:
-            if not factor in dict:
+        for factor_dict in factor_dict_list:
+            if not factor in factor_dict:
                 is_common = False
                 break
             else:
-                min_factor_value = dict[factor] if min_factor_value == None else min(min_factor_value, dict[factor])
+                min_factor_value = factor_dict[factor] if min_factor_value == None else min(min_factor_value, factor_dict[factor])
         
         if is_common:
             least_common_factors[factor] = min_factor_value
+    
+    '''
+    least_common_factors = {
+            factor: min(factor_dict[factor] for factor_dict in factor_dict_list)
+            for factor in all_factors
+            if all(factor in factor_dict for factor_dict in factor_dict_list)
+        }
+    '''
     
     return multiply_factors(least_common_factors)
 
