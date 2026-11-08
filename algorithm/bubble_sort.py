@@ -1,20 +1,20 @@
 from utils import is_sorted
 
-raw_list = [9, 4, 7, 2, 8, 5, 1]
+data = [9, 4, 7, 2, 8, 5, 1]
 
 def main():
-    sort_list()
-    print(is_sorted(raw_list))
-    print(raw_list)
+    sort_list(data)
+    print(is_sorted(data))
+    print(data)
 
-def sort_list():
+def sort_list(data):
     temp = None
-    for j in range(len(raw_list) - 1):
-        for i in range(len(raw_list) - j - 1):
-            if raw_list[i] > raw_list[i+1]:
-                temp = raw_list[i+1]
-                raw_list[i+1] = raw_list[i]
-                raw_list[i] = temp
+    for j in range(len(data) - 1):
+        for i in range(len(data) - j - 1):
+            if data[i] > data[i+1]:
+                temp = data[i+1]
+                data[i+1] = data[i]
+                data[i] = temp
 
 if __name__ == "__main__":
     main()
